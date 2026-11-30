@@ -9,6 +9,15 @@
       "commits": [
         "56a5c20f63771cfddbc420f983f0b23f65962ade"
       ]
+    },
+    {
+      "task": "FR006",
+      "at": "2026-11-30T11:07:39.401Z",
+      "route": "written",
+      "branch": "FR006-add-entry-button",
+      "commits": [
+        "9a08106480bb9dbc074d1a034e3f37b85eaeb95d"
+      ]
     }
   ]
 }
