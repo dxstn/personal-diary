@@ -12,6 +12,7 @@
 // FR006 — Add Entry button.
 // Something on the page opens the entry-creation modal, and whether that modal
 // is open is held in state rather than in the DOM.
+import { useState } from 'react'
 
 // FR012 — Load entries on startup.
 // When the app first mounts, the entries already in localStorage are read and
@@ -45,9 +46,13 @@ const sampleEntries = [
 ]
 
 export default function App() {
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false)
   return (
     <main>
+      
       <h1>Personal Diary</h1>
+      <button onClick={() => setIsAddModalOpen(true)}>Add Entry</button>
+      {isAddModalOpen && <div><button onClick={() => setIsAddModalOpen(false)}>schließen</button></div>}
       <EntryList
         entries={sampleEntries}
         onSelect={(entry) => console.log('Ausgewählt:', entry.title)}
