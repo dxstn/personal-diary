@@ -18,6 +18,7 @@
 // rendered. A refresh should show the same diary, not an empty one.
 import EntryList from './components/EntryList.jsx'
 import AddEntryModal from './components/AddEntryModal.jsx'
+import ViewEntryModal from './components/ViewEntryModal.jsx'
 import { useEffect, useState } from 'react'
 import { loadEntries, saveEntries } from './storage.js'
 
@@ -25,6 +26,9 @@ export default function App() {
   const [isAddModalOpen, setIsAddModalOpen] = useState(false)
   const [entries, setEntries] = useState([])
   const [hasLoaded, setHasLoaded] = useState(false)
+  // The entry shown in the detail modal, or null when it is closed.
+  const [selectedEntry, setSelectedEntry] = useState(null)
+
   useEffect(() => {
     setEntries(loadEntries())
     setHasLoaded(true)
@@ -57,10 +61,13 @@ export default function App() {
           takenDates={entries.map((entry) => entry.date)}
         />
       )}
-      <EntryList
-        entries={entries}
-        onSelect={(entry) => console.log('Ausgewählt:', entry.title)}
-      />
+      <EntryList entries={entries} onSelect={setSelectedEntry} />
+      {selectedEntry && (
+        <ViewEntryModal
+          entry={selectedEntry}
+          onClose={() => setSelectedEntry(null)}
+        />
+      )}
     </main>
   )
 }
