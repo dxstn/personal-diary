@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { loadDraft, saveDraft, clearDraft } from '../storage.js'
 
 // Today's date as "YYYY-MM-DD" in the user's local time zone, the format
 // <input type="date"> reads and writes. toISOString() would use UTC instead,
@@ -12,15 +13,42 @@ function getToday() {
 }
 
 export default function EntryForm({ onAdd, takenDates }) {
-  const [title, setTitle] = useState('')
-  const [date, setDate] = useState(getToday())
-  const [pictureUrl, setPictureUrl] = useState('')
-  const [content, setContent] = useState('')
+  // The draft is read once, when the form first appears. Passing a function to
+  // useState (instead of its result) means React only calls it on that first
+  // render, not on every keystroke.
+  const [draft] = useState(() => loadDraft())
+
+  const [title, setTitle] = useState(draft?.title ?? '')
+  const [date, setDate] = useState(draft?.date ?? getToday())
+  const [pictureUrl, setPictureUrl] = useState(draft?.pictureUrl ?? '')
+  const [content, setContent] = useState(draft?.content ?? '')
   const [errorMessage, setErrorMessage] = useState('')
 
   // Worked out from date and takenDates on every render, not kept in its own
   // state: it can never fall out of step with the date field.
   const isDateTaken = takenDates.includes(date)
+
+  // The date is always filled in, so it alone does not make a draft.
+  const hasDraft = [title, pictureUrl, content].some((value) => value !== '')
+
+  // Saves the draft after every change to a field, or removes it once the
+  // fields are empty again.
+  useEffect(() => {
+    if (hasDraft) {
+      saveDraft({ title, date, pictureUrl, content })
+    } else {
+      clearDraft()
+    }
+  }, [hasDraft, title, date, pictureUrl, content])
+
+  function handleDiscard() {
+    setTitle('')
+    setDate(getToday())
+    setPictureUrl('')
+    setContent('')
+    setErrorMessage('')
+    // No clearDraft() needed: the fields are empty now, so the effect removes it.
+  }
 
   function handleSubmit(event) {
     // A form submit reloads the page by default. We handle it in React instead.
@@ -41,6 +69,9 @@ export default function EntryForm({ onAdd, takenDates }) {
     }
 
     setErrorMessage('')
+    // Here clearDraft() is needed: App closes the modal after onAdd, so the form
+    // disappears and its effect never runs again.
+    clearDraft()
     onAdd({
       id: crypto.randomUUID(),
       title: title.trim(),
@@ -106,13 +137,25 @@ export default function EntryForm({ onAdd, takenDates }) {
         </p>
       )}
 
-      <button
-        type="submit"
-        disabled={isDateTaken}
-        className="rounded bg-gray-900 px-4 py-2 font-medium text-white hover:bg-gray-700 disabled:cursor-not-allowed disabled:opacity-50"
-      >
-        Speichern
-      </button>
+      <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+        {hasDraft && (
+          // type="button": inside a form, a plain <button> would submit it.
+          <button
+            type="button"
+            onClick={handleDiscard}
+            className="rounded border border-gray-300 px-4 py-2 font-medium text-gray-700 hover:bg-gray-100"
+          >
+            Entwurf verwerfen
+          </button>
+        )}
+        <button
+          type="submit"
+          disabled={isDateTaken}
+          className="rounded bg-gray-900 px-4 py-2 font-medium text-white hover:bg-gray-700 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          Speichern
+        </button>
+      </div>
     </form>
   )
 }

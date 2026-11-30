@@ -26,3 +26,30 @@ export function loadEntries() {
 export function saveEntries(entries) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(entries))
 }
+
+// The unfinished form, kept under its own key so it never mixes with the entries.
+const DRAFT_KEY = 'personal-diary-draft'
+
+// Returns the saved draft object, or null when there is none (or it is broken).
+export function loadDraft() {
+  const stored = localStorage.getItem(DRAFT_KEY)
+
+  if (stored === null) {
+    return null
+  }
+
+  try {
+    const parsed = JSON.parse(stored)
+    return parsed !== null && typeof parsed === 'object' ? parsed : null
+  } catch {
+    return null
+  }
+}
+
+export function saveDraft(draft) {
+  localStorage.setItem(DRAFT_KEY, JSON.stringify(draft))
+}
+
+export function clearDraft() {
+  localStorage.removeItem(DRAFT_KEY)
+}
