@@ -1,0 +1,14 @@
+{
+  "student": "dustin-jabs98",
+  "unlocks": [
+    {
+      "task": "FR013",
+      "at": "2026-11-30T10:30:14.975Z",
+      "route": "written",
+      "branch": "FR013-entry-card",
+      "commits": [
+        "56a5c20f63771cfddbc420f983f0b23f65962ade"
+      ]
+    }
+  ]
+}
