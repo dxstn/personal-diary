@@ -20,35 +20,9 @@ import { useState } from 'react'
 import EntryList from './components/EntryList.jsx'
 import AddEntryModal from './components/AddEntryModal.jsx'
 
-// Temporary sample data until entries come from state and localStorage.
-// Deliberately out of order, so you can see the list sort them.
-const sampleEntries = [
-  {
-    id: 'sample-1',
-    title: 'Erster Tag',
-    date: '2026-11-28',
-    pictureUrl: 'https://picsum.photos/seed/one/400/300',
-    content: 'Heute habe ich mit meinem Tagebuch angefangen.',
-  },
-  {
-    id: 'sample-3',
-    title: 'Dritter Tag',
-    date: '2026-11-30',
-    pictureUrl: 'https://picsum.photos/seed/three/400/300',
-    content: 'Die Liste sortiert jetzt die neuesten Einträge nach oben.',
-  },
-  {
-    id: 'sample-2',
-    title: 'Zweiter Tag',
-    date: '2026-11-29',
-    pictureUrl: 'https://picsum.photos/seed/two/400/300',
-    content: 'Meine erste Komponente mit Props ist fertig.',
-  },
-]
-
 export default function App() {
   const [isAddModalOpen, setIsAddModalOpen] = useState(false)
-  const [entries, setEntries] = useState(sampleEntries)
+  const [entries, setEntries] = useState([])
 
   function handleAddEntry(newEntry) {
     // A new array instead of push(): React only re-renders when state is
