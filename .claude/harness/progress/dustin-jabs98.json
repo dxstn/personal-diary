@@ -18,6 +18,16 @@
       "commits": [
         "9a08106480bb9dbc074d1a034e3f37b85eaeb95d"
       ]
+    },
+    {
+      "task": "FR012",
+      "at": "2026-11-30T12:58:24.533Z",
+      "route": "written",
+      "branch": "FR012-local-storage",
+      "commits": [
+        "329d341dbb2ddef06d8be6cd1c7d62967c349cc2",
+        "d36d5a23acd58fdc6be932914fe5679a6b0fa51c"
+      ]
     }
   ]
 }
