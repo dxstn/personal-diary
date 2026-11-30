@@ -18,6 +18,7 @@ import { useState } from 'react'
 // When the app first mounts, the entries already in localStorage are read and
 // rendered. A refresh should show the same diary, not an empty one.
 import EntryList from './components/EntryList.jsx'
+import AddEntryModal from './components/AddEntryModal.jsx'
 
 // Temporary sample data until entries come from state and localStorage.
 // Deliberately out of order, so you can see the list sort them.
@@ -47,14 +48,27 @@ const sampleEntries = [
 
 export default function App() {
   const [isAddModalOpen, setIsAddModalOpen] = useState(false)
+  const [entries, setEntries] = useState(sampleEntries)
+
+  function handleAddEntry(newEntry) {
+    // A new array instead of push(): React only re-renders when state is
+    // replaced, not when the existing array is changed in place.
+    setEntries((currentEntries) => [...currentEntries, newEntry])
+    setIsAddModalOpen(false)
+  }
+
   return (
     <main>
-      
       <h1>Personal Diary</h1>
       <button onClick={() => setIsAddModalOpen(true)}>Add Entry</button>
-      {isAddModalOpen && <div><button onClick={() => setIsAddModalOpen(false)}>schließen</button></div>}
+      {isAddModalOpen && (
+        <AddEntryModal
+          onAdd={handleAddEntry}
+          onClose={() => setIsAddModalOpen(false)}
+        />
+      )}
       <EntryList
-        entries={sampleEntries}
+        entries={entries}
         onSelect={(entry) => console.log('Ausgewählt:', entry.title)}
       />
     </main>
