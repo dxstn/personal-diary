@@ -16,17 +16,28 @@ export default function EntryForm({ onAdd }) {
   const [date, setDate] = useState(getToday())
   const [pictureUrl, setPictureUrl] = useState('')
   const [content, setContent] = useState('')
+  const [errorMessage, setErrorMessage] = useState('')
 
   function handleSubmit(event) {
     // A form submit reloads the page by default. We handle it in React instead.
     event.preventDefault()
 
+    // trim() removes spaces at both ends, so a field with only spaces counts as empty.
+    const fields = [title, date, pictureUrl, content]
+    const allFilled = fields.every((value) => value.trim() !== '')
+
+    if (!allFilled) {
+      setErrorMessage('Bitte fülle alle Felder aus.')
+      return
+    }
+
+    setErrorMessage('')
     onAdd({
       id: crypto.randomUUID(),
-      title,
+      title: title.trim(),
       date,
-      pictureUrl,
-      content,
+      pictureUrl: pictureUrl.trim(),
+      content: content.trim(),
     })
   }
 
@@ -72,6 +83,12 @@ export default function EntryForm({ onAdd }) {
           className="rounded border border-gray-300 px-3 py-2"
         />
       </label>
+
+      {errorMessage && (
+        <p role="alert" className="text-sm font-medium text-red-600">
+          {errorMessage}
+        </p>
+      )}
 
       <button
         type="submit"
