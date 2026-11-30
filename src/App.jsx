@@ -12,17 +12,32 @@
 // FR006 — Add Entry button.
 // Something on the page opens the entry-creation modal, and whether that modal
 // is open is held in state rather than in the DOM.
-import { useState } from 'react'
 
 // FR012 — Load entries on startup.
 // When the app first mounts, the entries already in localStorage are read and
 // rendered. A refresh should show the same diary, not an empty one.
 import EntryList from './components/EntryList.jsx'
 import AddEntryModal from './components/AddEntryModal.jsx'
+import { useEffect, useState } from 'react'
+import { loadEntries, saveEntries } from './storage.js'
 
 export default function App() {
   const [isAddModalOpen, setIsAddModalOpen] = useState(false)
   const [entries, setEntries] = useState([])
+  const [hasLoaded, setHasLoaded] = useState(false)
+  useEffect(() => {
+    setEntries(loadEntries())
+    setHasLoaded(true)
+  }, [])
+
+  useEffect(() => {
+    if (!hasLoaded) {
+      return
+    }
+
+    saveEntries(entries)
+    
+  }, [entries, hasLoaded])
 
   function handleAddEntry(newEntry) {
     // A new array instead of push(): React only re-renders when state is
