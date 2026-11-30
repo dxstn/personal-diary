@@ -1,1 +1,166 @@
 @import "tailwindcss";
+
+/* Design tokens. Each one becomes a Tailwind utility: --color-ink gives
+   text-ink, bg-ink, border-ink; --font-display gives font-display. */
+@theme {
+  --color-parchment: #f3e3bd;
+  --color-parchment-light: #faf1da;
+  --color-parchment-dark: #dcc28c;
+  --color-ink: #3a2816;
+  --color-ink-light: #6b5236;
+  --color-seal: #8c1c13;
+  --color-seal-dark: #6a140e;
+  --color-gold: #b8862b;
+  --color-gold-light: #d9b25f;
+
+  --font-display: "Cinzel Decorative", "Cinzel", serif;
+  --font-heading: "Cinzel", serif;
+  --font-body: "EB Garamond", Georgia, serif;
+
+  --animate-unfurl: unfurl 280ms ease-out;
+  --animate-fade-in: fade-in 200ms ease-out;
+}
+
+@keyframes unfurl {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scaleY(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-parchment font-body text-ink antialiased;
+    /* Soft blotches and a darker edge, like old paper under candlelight. */
+    background-image:
+      radial-gradient(ellipse at 20% 10%, rgb(255 250 235 / 0.7), transparent 50%),
+      radial-gradient(ellipse at 85% 80%, rgb(190 150 90 / 0.25), transparent 55%),
+      radial-gradient(ellipse at center, transparent 60%, rgb(120 80 30 / 0.25));
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  /* A scroll is two layers:
+       .scroll        the outer frame that carries the two wooden rods
+       .scroll-paper  the parchment inside it, with frayed sides
+     They are separate because the frayed edge is cut with clip-path, and
+     clip-path on one element would cut its rods off too. */
+
+  .scroll {
+    position: relative;
+    /* Room for the rods: the paper starts under the middle of each rod. */
+    padding-block: 0.8rem;
+    /* drop-shadow follows the frayed paper and the round knobs; box-shadow
+       would draw a plain rectangle. */
+    filter: drop-shadow(0 6px 8px rgb(58 40 22 / 0.35));
+  }
+
+  /* (A) The rods: a shaded wooden cylinder with a turned knob at each end. */
+  .scroll::before,
+  .scroll::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: -1rem;
+    right: -1rem;
+    height: 1.6rem;
+    pointer-events: none;
+    background:
+      /* knobs */
+      radial-gradient(circle at 38% 32%, #d9a36a, #7a4a22 55%, #3a220c 100%)
+        left center / 1.6rem 1.6rem no-repeat,
+      radial-gradient(circle at 38% 32%, #d9a36a, #7a4a22 55%, #3a220c 100%)
+        right center / 1.6rem 1.6rem no-repeat,
+      /* wood grain on the rod */
+      repeating-linear-gradient(
+          90deg,
+          rgb(40 20 5 / 0.12) 0 2px,
+          transparent 2px 11px,
+          rgb(255 220 170 / 0.08) 11px 12px,
+          transparent 12px 23px
+        )
+        center / calc(100% - 2.4rem) 1rem no-repeat,
+      /* the rod itself: dark at the edges, a highlight along the top = round */
+      linear-gradient(to bottom, #4a2c12, #b07a44 28%, #8a5a2b 50%, #5c3a1a 75%, #34200c)
+        center / calc(100% - 2.4rem) 1rem no-repeat;
+  }
+
+  .scroll::before {
+    top: 0;
+  }
+
+  .scroll::after {
+    bottom: 0;
+  }
+
+  .scroll-paper {
+    display: block;
+    position: relative;
+    padding-block: 1.6rem;
+    background:
+      /* (B) paper still wound around each rod: a shaded curl at top and bottom */
+      linear-gradient(
+          to bottom,
+          rgb(90 60 25 / 0.45),
+          rgb(255 245 220 / 0.55) 35%,
+          rgb(150 110 55 / 0.25) 75%,
+          rgb(90 60 25 / 0)
+        )
+        top / 100% 1.4rem no-repeat,
+      linear-gradient(
+          to top,
+          rgb(90 60 25 / 0.45),
+          rgb(255 245 220 / 0.55) 35%,
+          rgb(150 110 55 / 0.25) 75%,
+          rgb(90 60 25 / 0)
+        )
+        bottom / 100% 1.4rem no-repeat,
+      /* (D) paper fibre: fine noise drawn by an SVG filter */
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .38 0 0 0 0 .26 0 0 0 0 .1 .32 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      /* (C) age: a few stains */
+      radial-gradient(ellipse 30% 18% at 78% 30%, rgb(150 100 40 / 0.16), transparent 70%),
+      radial-gradient(ellipse 22% 14% at 20% 72%, rgb(150 100 40 / 0.12), transparent 70%),
+      /* (C) age: darker, scorched-looking side edges */
+      linear-gradient(
+        to right,
+        #b48d52,
+        var(--color-parchment-dark) 4%,
+        var(--color-parchment-light) 16%,
+        var(--color-parchment-light) 84%,
+        var(--color-parchment-dark) 96%,
+        #b48d52
+      );
+    /* (C) frayed sides: an irregular outline instead of straight lines.
+       Top and bottom stay straight, they run into the rods. */
+    clip-path: polygon(
+      0 0, 100% 0,
+      calc(100% - 3px) 7%, 100% 13%, calc(100% - 5px) 21%, calc(100% - 1px) 28%,
+      calc(100% - 4px) 37%, 100% 45%, calc(100% - 6px) 52%, calc(100% - 2px) 60%,
+      calc(100% - 5px) 68%, 100% 76%, calc(100% - 3px) 84%, calc(100% - 6px) 92%,
+      100% 100%, 0 100%,
+      4px 93%, 1px 86%, 6px 78%, 2px 70%, 0 63%, 5px 55%, 2px 47%, 6px 39%,
+      1px 31%, 4px 23%, 0 16%, 5px 8%
+    );
+  }
+
+  /* Gold-edged ornamental divider. */
+  .ornament {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--color-gold), transparent);
+  }
+}
