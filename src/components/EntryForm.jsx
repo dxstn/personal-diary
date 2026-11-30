@@ -11,16 +11,25 @@ function getToday() {
   return `${year}-${month}-${day}`
 }
 
-export default function EntryForm({ onAdd }) {
+export default function EntryForm({ onAdd, takenDates }) {
   const [title, setTitle] = useState('')
   const [date, setDate] = useState(getToday())
   const [pictureUrl, setPictureUrl] = useState('')
   const [content, setContent] = useState('')
   const [errorMessage, setErrorMessage] = useState('')
 
+  // Worked out from date and takenDates on every render, not kept in its own
+  // state: it can never fall out of step with the date field.
+  const isDateTaken = takenDates.includes(date)
+
   function handleSubmit(event) {
     // A form submit reloads the page by default. We handle it in React instead.
     event.preventDefault()
+
+    // The disabled button already prevents this; Enter in a text field still submits.
+    if (isDateTaken) {
+      return
+    }
 
     // trim() removes spaces at both ends, so a field with only spaces counts as empty.
     const fields = [title, date, pictureUrl, content]
@@ -59,9 +68,16 @@ export default function EntryForm({ onAdd }) {
           type="date"
           value={date}
           onChange={(event) => setDate(event.target.value)}
-          className="rounded border border-gray-300 px-3 py-2"
+          aria-invalid={isDateTaken}
+          aria-describedby={isDateTaken ? 'date-taken-message' : undefined}
+          className={`rounded border px-3 py-2 ${isDateTaken ? 'border-red-500' : 'border-gray-300'}`}
         />
       </label>
+      {isDateTaken && (
+        <p id="date-taken-message" role="alert" className="-mt-3 text-sm font-medium text-red-600">
+          Für diesen Tag gibt es schon einen Eintrag. Wähle ein anderes Datum.
+        </p>
+      )}
 
       <label className="flex flex-col gap-1">
         <span className="text-sm font-medium">Bild-URL</span>
@@ -92,7 +108,8 @@ export default function EntryForm({ onAdd }) {
 
       <button
         type="submit"
-        className="rounded bg-gray-900 px-4 py-2 font-medium text-white hover:bg-gray-700"
+        disabled={isDateTaken}
+        className="rounded bg-gray-900 px-4 py-2 font-medium text-white hover:bg-gray-700 disabled:cursor-not-allowed disabled:opacity-50"
       >
         Speichern
       </button>

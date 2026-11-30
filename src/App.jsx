@@ -65,6 +65,7 @@ export default function App() {
         <AddEntryModal
           onAdd={handleAddEntry}
           onClose={() => setIsAddModalOpen(false)}
+          takenDates={entries.map((entry) => entry.date)}
         />
       )}
       <EntryList

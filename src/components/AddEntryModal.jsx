@@ -2,7 +2,7 @@ import EntryForm from './EntryForm.jsx'
 
 // The modal chrome: a dark backdrop and a white panel. What goes inside is the
 // form; whether the modal is shown at all is decided by App's state.
-export default function AddEntryModal({ onAdd, onClose }) {
+export default function AddEntryModal({ onAdd, onClose, takenDates }) {
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-black/50 p-4">
       <div
@@ -25,7 +25,7 @@ export default function AddEntryModal({ onAdd, onClose }) {
           </button>
         </div>
 
-        <EntryForm onAdd={onAdd} />
+        <EntryForm onAdd={onAdd} takenDates={takenDates} />
       </div>
     </div>
   )
