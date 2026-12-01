@@ -13,7 +13,12 @@ function byDateNewestFirst(a, b) {
 
 export default function EntryList({ entries, onSelect }) {
   if (entries.length === 0) {
-    return <p>Noch keine Einträge. Schreib deinen ersten!</p>
+    return (
+      <div className="mx-auto mt-16 max-w-md text-center">
+        <p className="font-heading text-xl text-ink-light">Noch keine Einträge.</p>
+        <p className="mt-2 italic text-ink-light">Schreib deinen ersten!</p>
+      </div>
+    )
   }
 
   // toSorted() returns a sorted copy. sort() would reorder the array we were
@@ -21,9 +26,9 @@ export default function EntryList({ entries, onSelect }) {
   const sortedEntries = entries.toSorted(byDateNewestFirst)
 
   return (
-    <ul>
+    <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
       {sortedEntries.map((entry) => (
-        <li key={entry.id}>
+        <li key={entry.id} className="px-2">
           <EntryCard
             title={entry.title}
             date={entry.date}

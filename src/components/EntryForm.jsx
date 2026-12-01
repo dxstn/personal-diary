@@ -84,55 +84,55 @@ export default function EntryForm({ onAdd, takenDates }) {
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
       <label className="flex flex-col gap-1">
-        <span className="text-sm font-medium">Titel</span>
+        <span className="font-heading text-sm font-bold tracking-wide text-ink">Titel</span>
         <input
           type="text"
           value={title}
           onChange={(event) => setTitle(event.target.value)}
-          className="rounded border border-gray-300 px-3 py-2"
+          className="rounded-sm border border-parchment-dark bg-parchment-light/80 px-3 py-2 text-ink shadow-inner transition focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/40"
         />
       </label>
 
       <label className="flex flex-col gap-1">
-        <span className="text-sm font-medium">Datum</span>
+        <span className="font-heading text-sm font-bold tracking-wide text-ink">Datum</span>
         <input
           type="date"
           value={date}
           onChange={(event) => setDate(event.target.value)}
           aria-invalid={isDateTaken}
           aria-describedby={isDateTaken ? 'date-taken-message' : undefined}
-          className={`rounded border px-3 py-2 ${isDateTaken ? 'border-red-500' : 'border-gray-300'}`}
+          className={`rounded-sm border bg-parchment-light/80 px-3 py-2 text-ink shadow-inner transition focus:outline-none focus:ring-2 focus:ring-gold/40 ${isDateTaken ? 'border-seal' : 'border-parchment-dark focus:border-gold'}`}
         />
       </label>
       {isDateTaken && (
-        <p id="date-taken-message" role="alert" className="-mt-3 text-sm font-medium text-red-600">
+        <p id="date-taken-message" role="alert" className="-mt-3 text-sm font-medium text-seal">
           Für diesen Tag gibt es schon einen Eintrag. Wähle ein anderes Datum.
         </p>
       )}
 
       <label className="flex flex-col gap-1">
-        <span className="text-sm font-medium">Bild-URL</span>
+        <span className="font-heading text-sm font-bold tracking-wide text-ink">Bild-URL</span>
         <input
           type="url"
           value={pictureUrl}
           onChange={(event) => setPictureUrl(event.target.value)}
           placeholder="https://…"
-          className="rounded border border-gray-300 px-3 py-2"
+          className="rounded-sm border border-parchment-dark bg-parchment-light/80 px-3 py-2 text-ink shadow-inner transition focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/40"
         />
       </label>
 
       <label className="flex flex-col gap-1">
-        <span className="text-sm font-medium">Inhalt</span>
+        <span className="font-heading text-sm font-bold tracking-wide text-ink">Inhalt</span>
         <textarea
           value={content}
           onChange={(event) => setContent(event.target.value)}
           rows={5}
-          className="rounded border border-gray-300 px-3 py-2"
+          className="rounded-sm border border-parchment-dark bg-parchment-light/80 px-3 py-2 text-ink shadow-inner transition focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/40"
         />
       </label>
 
       {errorMessage && (
-        <p role="alert" className="text-sm font-medium text-red-600">
+        <p role="alert" className="text-sm font-medium text-seal">
           {errorMessage}
         </p>
       )}
@@ -143,7 +143,7 @@ export default function EntryForm({ onAdd, takenDates }) {
           <button
             type="button"
             onClick={handleDiscard}
-            className="rounded border border-gray-300 px-4 py-2 font-medium text-gray-700 hover:bg-gray-100"
+            className="cursor-pointer rounded-full border border-ink-light px-4 py-2 font-heading text-sm font-bold text-ink-light transition hover:bg-parchment-dark/50 focus-visible:outline-2 focus-visible:outline-gold"
           >
             Entwurf verwerfen
           </button>
@@ -151,7 +151,7 @@ export default function EntryForm({ onAdd, takenDates }) {
         <button
           type="submit"
           disabled={isDateTaken}
-          className="rounded bg-gray-900 px-4 py-2 font-medium text-white hover:bg-gray-700 disabled:cursor-not-allowed disabled:opacity-50"
+          className="cursor-pointer rounded-full border-2 border-gold bg-seal px-6 py-2 font-heading font-bold tracking-wide text-parchment-light shadow-md transition hover:bg-seal-dark active:scale-95 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
         >
           Speichern
         </button>

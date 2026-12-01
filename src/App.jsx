@@ -51,9 +51,19 @@ export default function App() {
   }
 
   return (
-    <main>
-      <h1>Personal Diary</h1>
-      <button onClick={() => setIsAddModalOpen(true)}>Add Entry</button>
+    <main className="mx-auto max-w-6xl px-4 py-10 sm:px-8">
+      <header className="mb-12 flex flex-col items-center gap-6 text-center">
+        <h1 className="font-display text-4xl text-ink drop-shadow-sm sm:text-5xl">
+          Personal Diary
+        </h1>
+        <div className="ornament w-64" />
+        <button
+          onClick={() => setIsAddModalOpen(true)}
+          className="cursor-pointer rounded-full border-2 border-gold bg-seal px-6 py-2.5 font-heading font-bold tracking-wide text-parchment-light shadow-md transition hover:bg-seal-dark hover:shadow-lg focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-gold active:scale-95"
+        >
+          Add Entry
+        </button>
+      </header>
       {isAddModalOpen && (
         <AddEntryModal
           onAdd={handleAddEntry}
