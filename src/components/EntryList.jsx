@@ -15,8 +15,8 @@ export default function EntryList({ entries, onSelect }) {
   if (entries.length === 0) {
     return (
       <div className="mx-auto mt-16 max-w-md text-center">
-        <p className="font-heading text-xl text-ink-light">Noch keine Einträge.</p>
-        <p className="mt-2 italic text-ink-light">Schreib deinen ersten!</p>
+        <p className="font-heading text-xl text-ink-light">No entries yet.</p>
+        <p className="mt-2 italic text-ink-light">Write your first one!</p>
       </div>
     )
   }

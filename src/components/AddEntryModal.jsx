@@ -5,7 +5,7 @@ import EntryForm from './EntryForm.jsx'
 // Whether it is shown at all is decided by App's state.
 export default function AddEntryModal({ onAdd, onClose, takenDates }) {
   return (
-    <Modal title="Neuer Eintrag" onClose={onClose}>
+    <Modal title="New Entry" onClose={onClose}>
       <EntryForm onAdd={onAdd} takenDates={takenDates} />
     </Modal>
   )

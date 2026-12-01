@@ -64,7 +64,7 @@ export default function EntryForm({ onAdd, takenDates }) {
     const allFilled = fields.every((value) => value.trim() !== '')
 
     if (!allFilled) {
-      setErrorMessage('Bitte fülle alle Felder aus.')
+      setErrorMessage('Please fill in all fields.')
       return
     }
 
@@ -84,7 +84,7 @@ export default function EntryForm({ onAdd, takenDates }) {
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
       <label className="flex flex-col gap-1">
-        <span className="font-heading text-sm font-bold tracking-wide text-ink">Titel</span>
+        <span className="font-heading text-sm font-bold tracking-wide text-ink">Title</span>
         <input
           type="text"
           value={title}
@@ -94,7 +94,7 @@ export default function EntryForm({ onAdd, takenDates }) {
       </label>
 
       <label className="flex flex-col gap-1">
-        <span className="font-heading text-sm font-bold tracking-wide text-ink">Datum</span>
+        <span className="font-heading text-sm font-bold tracking-wide text-ink">Date</span>
         <input
           type="date"
           value={date}
@@ -106,12 +106,12 @@ export default function EntryForm({ onAdd, takenDates }) {
       </label>
       {isDateTaken && (
         <p id="date-taken-message" role="alert" className="-mt-3 text-sm font-medium text-seal">
-          Für diesen Tag gibt es schon einen Eintrag. Wähle ein anderes Datum.
+          There is already an entry for this day. Please choose another date.
         </p>
       )}
 
       <label className="flex flex-col gap-1">
-        <span className="font-heading text-sm font-bold tracking-wide text-ink">Bild-URL</span>
+        <span className="font-heading text-sm font-bold tracking-wide text-ink">Image URL</span>
         <input
           type="url"
           value={pictureUrl}
@@ -122,7 +122,7 @@ export default function EntryForm({ onAdd, takenDates }) {
       </label>
 
       <label className="flex flex-col gap-1">
-        <span className="font-heading text-sm font-bold tracking-wide text-ink">Inhalt</span>
+        <span className="font-heading text-sm font-bold tracking-wide text-ink">Content</span>
         <textarea
           value={content}
           onChange={(event) => setContent(event.target.value)}
@@ -145,7 +145,7 @@ export default function EntryForm({ onAdd, takenDates }) {
             onClick={handleDiscard}
             className="cursor-pointer rounded-full border border-ink-light px-4 py-2 font-heading text-sm font-bold text-ink-light transition hover:bg-parchment-dark/50 focus-visible:outline-2 focus-visible:outline-gold"
           >
-            Entwurf verwerfen
+            Discard draft
           </button>
         )}
         <button
@@ -153,7 +153,7 @@ export default function EntryForm({ onAdd, takenDates }) {
           disabled={isDateTaken}
           className="cursor-pointer rounded-full border-2 border-gold bg-seal px-6 py-2 font-heading font-bold tracking-wide text-parchment-light shadow-md transition hover:bg-seal-dark active:scale-95 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
         >
-          Speichern
+          Save
         </button>
       </div>
     </form>
